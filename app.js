@@ -13,6 +13,7 @@
       nav_about: "حول", about_ver: "نسخة الموقع ", owner: "المهندس ماجد البياتي", tagline: "صيانة إنفيرترات الطاقة الشمسية وبيع قطع غيار الانفيرترات",
       phone: "الهاتف", email: "البريد", terms_t: "شروط الاستخدام",
       terms: ["هذا الموقع من تطوير ALBYATE، وجميع حقوقه محفوظة.", "يُسمح باستخدامه للأغراض الشخصية والمهنية المشروعة فقط.", "يُمنع نسخه أو إعادة توزيعه أو بيعه أو تعديله دون إذن كتابي من ALBYATE.", "الموقع غير تابع رسميًا للشركة المصنّعة لأجهزة JK-BMS، ويعتمد على منصة iot.jk-bms.com. قد يتوقف أو يتغير إذا غيّرت المنصة خدمتها.", "لا يحفظ الموقع كلمة المرور، ويُحفظ فقط رمز الدخول في متصفحك.", "لا تشارك حسابك أو بيانات الدخول مع أحد."],
+      visitors: "عدد الزوار", visits: "عدد مرات الفتح",
       priv_count: "يُحصى عدد زيارات الموقع بشكل مجهول، بدون أسماء أو كلمات مرور.",
       nav_over: "نظرة عامة", chart_title: "المخطط", m_soc: "النسبة", r1: "ساعة", r6: "6 ساعات",
       chart_note: "يُسجَّل المخطط والصفحة مفتوحة فقط", chart_empty: "لا توجد بيانات كافية بعد، اترك الصفحة مفتوحة قليلاً",
@@ -47,6 +48,7 @@
       nav_about: "About", about_ver: "Site version ", owner: "Eng. Majid Al-Bayati", tagline: "Solar inverter repair and spare parts",
       phone: "Phone", email: "Email", terms_t: "Terms of use",
       terms: ["This site is developed by ALBYATE. All rights reserved.", "It may be used for lawful personal and professional purposes only.", "Copying, redistributing, selling or modifying it without written permission from ALBYATE is not allowed.", "The site is not officially affiliated with the manufacturer of JK-BMS devices and relies on the iot.jk-bms.com platform. It may stop working or change if the platform changes its service.", "The site does not store your password. Only the sign-in token is kept in your browser.", "Do not share your account or sign-in details with anyone."],
+      visitors: "Visitors", visits: "Total visits",
       priv_count: "Visits to this site are counted anonymously, without names or passwords.",
       nav_over: "Overview", chart_title: "History", m_soc: "Charge", r1: "1 h", r6: "6 h",
       chart_note: "The chart records only while the page is open", chart_empty: "Not enough data yet, leave the page open for a while",
@@ -81,6 +83,7 @@
       nav_about: "关于", about_ver: "网站版本 ", owner: "Eng. Majid Al-Bayati", tagline: "太阳能逆变器维修及配件销售",
       phone: "电话", email: "邮箱", terms_t: "使用条款",
       terms: ["本网站由 ALBYATE 开发，保留所有权利。", "仅可用于合法的个人和专业用途。", "未经 ALBYATE 书面许可，禁止复制、再分发、出售或修改。", "本网站与 JK-BMS 设备制造商没有官方关联，依赖 iot.jk-bms.com 平台；如果平台更改服务，本网站可能停止工作或发生变化。", "本网站不会保存你的密码，只在浏览器中保存登录令牌。", "请勿与他人共享你的账号或登录信息。"],
+      visitors: "访客数", visits: "总访问次数",
       priv_count: "本网站会匿名统计访问量，不涉及姓名或密码。",
       nav_over: "总览", chart_title: "历史曲线", m_soc: "电量", r1: "1 小时", r6: "6 小时",
       chart_note: "页面打开期间才会记录曲线", chart_empty: "数据还不够，请让页面保持打开一会儿",
@@ -731,7 +734,7 @@
 
 
   // ---------- about page (owner details are the same as in the Android app) ----------
-  var WEB_VERSION = "1.5";
+  var WEB_VERSION = "1.6";
   var OWNER = { phone: "07705087309", whatsapp: "9647705087309", email: "majid.a505@gmail.com" };
   function renderAbout() {
     $("navAboutT").textContent = t("nav_about");
@@ -749,6 +752,37 @@
     $("abTermsT").textContent = t("terms_t");
     $("abTerms").innerHTML = (T[lang].terms || T.en.terms).map(function (x) { return "<div>• " + esc(x) + "</div>"; }).join("");
     $("abPriv").textContent = t("priv_count");
+    $("abVisT").textContent = t("visitors");
+    $("abVisitsT").textContent = t("visits");
+    loadVisits();
+  }
+
+  // ---------- visitor counter (kept by the Worker in Workers KV) ----------
+  var visitsCounted = false, visitData = null;
+  function showVisits() {
+    if (!visitData) return;
+    var f = function (n) {
+      try { return Number(n).toLocaleString(lang === "zh" ? "zh-CN" : "en"); } catch (e) { return String(n); }
+    };
+    $("abVis").textContent = f(visitData.visitors);
+    $("abVisits").textContent = f(visitData.visits);
+    $("abVisCard").style.display = "";
+  }
+  function loadVisits() {
+    if (!API || /PUT-YOUR-WORKER/.test(API)) return;
+    if (visitData) { showVisits(); return; }
+    var first = !visitsCounted;      // count only once per page load
+    visitsCounted = true;
+    var seen = "";
+    try { seen = localStorage.getItem("jk_seen") || ""; } catch (e) {}
+    var url = API + "/visit" + (first ? "?fresh=" + (seen ? "0" : "1") : "");
+    fetch(url, { method: first ? "POST" : "GET" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) { visitsCounted = false; return; }
+        if (first && !seen) { try { localStorage.setItem("jk_seen", "1"); } catch (e) {} }
+        visitData = d; showVisits();
+      }).catch(function () { visitsCounted = false; });
   }
 
   // ---------- start ----------
