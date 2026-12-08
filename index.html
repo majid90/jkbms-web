@@ -55,7 +55,7 @@ input[type=range]{padding:0;margin:12px 0 4px;height:34px;direction:ltr}
 .dev:last-child{border-bottom:0}
 .nav{position:fixed;left:0;right:0;bottom:0;background:#0F2036;border-top:1px solid #1B3556;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
 .nav>div{max-width:560px;margin:0 auto;display:flex;justify-content:space-around}
-.nav button{background:none;border:0;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px;cursor:pointer}
+.nav button{background:none;border:0;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;cursor:pointer}
 .nav button.on{color:var(--acc)}
 .nav .ic{font-size:21px;line-height:1}
 a.btn{display:block;text-align:center;text-decoration:none}
@@ -68,6 +68,8 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .bar{height:8px;border-radius:6px;background:#1B3556;overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;border-radius:6px}
 .ovrow{display:flex;justify-content:space-between;gap:8px;font-size:14px;direction:ltr}
+.abrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #1B3556;font-size:14px}
+.abrow a{color:var(--acc);text-decoration:none;direction:ltr;font-weight:600}
 .btn.small{padding:7px 12px;font-size:13px;color:var(--bad)}
 #cap{direction:ltr;unicode-bidi:isolate}
 .temps{display:flex;flex-wrap:wrap;gap:8px 16px;direction:ltr;margin-top:6px;font-size:15px}
@@ -168,6 +170,24 @@ a.btn{display:block;text-align:center;text-decoration:none}
 
 <div id="overview" class="hide"><div id="ovList"></div></div>
 
+<div id="about" class="hide">
+  <div class="card" style="text-align:center">
+    <img src="logo.png" alt="ALBYATE" style="max-width:260px;width:80%;height:auto">
+    <div style="font-size:18px;font-weight:700;margin-top:6px">ALBYATE JKBMS</div>
+    <div class="muted" id="abVer" style="margin-top:4px"></div>
+  </div>
+  <div class="card">
+    <div style="font-weight:600;font-size:16px" id="abOwner"></div>
+    <div class="muted" id="abTag" style="margin:2px 0 8px;line-height:1.7"></div>
+    <div id="abRows"></div>
+  </div>
+  <div class="card">
+    <div style="font-weight:600" id="abTermsT"></div>
+    <div class="muted" id="abTerms" style="line-height:1.9;margin-top:6px"></div>
+  </div>
+  <div class="card muted" id="abPriv" style="line-height:1.8"></div>
+</div>
+
 <div id="local" class="hide">
   <div class="card">
     <div style="font-weight:600" id="locTitle"></div>
@@ -194,6 +214,7 @@ a.btn{display:block;text-align:center;text-decoration:none}
   <button id="navOv"><span class="ic">📊</span><span id="navOvT"></span></button>
   <button id="navMan"><span class="ic">🔋</span><span id="navManT"></span></button>
   <button id="navLoc"><span class="ic">📡</span><span id="navLocT"></span></button>
+  <button id="navAbout"><span class="ic">ℹ️</span><span id="navAboutT"></span></button>
 </div></nav>
 
 <script src="config.js"></script>

@@ -5,6 +5,10 @@
   // ---------- texts (ar / en / zh) ----------
   var T = {
     ar: {
+      nav_about: "حول", about_ver: "نسخة الموقع ", owner: "المهندس ماجد البياتي", tagline: "صيانة إنفيرترات الطاقة الشمسية وبيع قطع غيار الانفيرترات",
+      phone: "الهاتف", email: "البريد", terms_t: "شروط الاستخدام",
+      terms: ["هذا الموقع من تطوير ALBYATE، وجميع حقوقه محفوظة.", "يُسمح باستخدامه للأغراض الشخصية والمهنية المشروعة فقط.", "يُمنع نسخه أو إعادة توزيعه أو بيعه أو تعديله دون إذن كتابي من ALBYATE.", "الموقع غير تابع رسميًا للشركة المصنّعة لأجهزة JK-BMS، ويعتمد على منصة iot.jk-bms.com. قد يتوقف أو يتغير إذا غيّرت المنصة خدمتها.", "لا يحفظ الموقع كلمة المرور، ويُحفظ فقط رمز الدخول في متصفحك.", "لا تشارك حسابك أو بيانات الدخول مع أحد."],
+      priv_count: "يُحصى عدد زيارات الموقع بشكل مجهول، بدون أسماء أو كلمات مرور.",
       nav_over: "نظرة عامة", chart_title: "المخطط", m_soc: "النسبة", r1: "ساعة", r6: "6 ساعات",
       chart_note: "يُسجَّل المخطط والصفحة مفتوحة فقط", chart_empty: "لا توجد بيانات كافية بعد، اترك الصفحة مفتوحة قليلاً",
       scan_btn: "مسح QR / باركود", scan_cancel: "إلغاء", scan_point: "وجّه الكاميرا إلى رمز البطارية",
@@ -30,6 +34,10 @@
       install: "للآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»", alarm: "تنبيه من البطارية"
     },
     en: {
+      nav_about: "About", about_ver: "Site version ", owner: "Eng. Majid Al-Bayati", tagline: "Solar inverter repair and spare parts",
+      phone: "Phone", email: "Email", terms_t: "Terms of use",
+      terms: ["This site is developed by ALBYATE. All rights reserved.", "It may be used for lawful personal and professional purposes only.", "Copying, redistributing, selling or modifying it without written permission from ALBYATE is not allowed.", "The site is not officially affiliated with the manufacturer of JK-BMS devices and relies on the iot.jk-bms.com platform. It may stop working or change if the platform changes its service.", "The site does not store your password. Only the sign-in token is kept in your browser.", "Do not share your account or sign-in details with anyone."],
+      priv_count: "Visits to this site are counted anonymously, without names or passwords.",
       nav_over: "Overview", chart_title: "History", m_soc: "Charge", r1: "1 h", r6: "6 h",
       chart_note: "The chart records only while the page is open", chart_empty: "Not enough data yet, leave the page open for a while",
       scan_btn: "Scan QR / barcode", scan_cancel: "Cancel", scan_point: "Point the camera at the battery's code",
@@ -55,6 +63,10 @@
       install: "iPhone: tap Share, then “Add to Home Screen”", alarm: "The battery raised an alarm"
     },
     zh: {
+      nav_about: "关于", about_ver: "网站版本 ", owner: "Eng. Majid Al-Bayati", tagline: "太阳能逆变器维修及配件销售",
+      phone: "电话", email: "邮箱", terms_t: "使用条款",
+      terms: ["本网站由 ALBYATE 开发，保留所有权利。", "仅可用于合法的个人和专业用途。", "未经 ALBYATE 书面许可，禁止复制、再分发、出售或修改。", "本网站与 JK-BMS 设备制造商没有官方关联，依赖 iot.jk-bms.com 平台；如果平台更改服务，本网站可能停止工作或发生变化。", "本网站不会保存你的密码，只在浏览器中保存登录令牌。", "请勿与他人共享你的账号或登录信息。"],
+      priv_count: "本网站会匿名统计访问量，不涉及姓名或密码。",
       nav_over: "总览", chart_title: "历史曲线", m_soc: "电量", r1: "1 小时", r6: "6 小时",
       chart_note: "页面打开期间才会记录曲线", chart_empty: "数据还不够，请让页面保持打开一会儿",
       scan_btn: "扫描二维码/条形码", scan_cancel: "取消", scan_point: "请将相机对准电池上的代码",
@@ -208,6 +220,7 @@
     if (!$("manage").classList.contains("hide")) renderManage();
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
     $("installHint").textContent = ios ? t("install") : "";
+    renderAbout();
     if (lastSnap) render();
     if (ovLast) renderOverview(ovLast);
   }
@@ -218,12 +231,12 @@
   };
 
   // ---------- views ----------
-  var NAVVIEWS = { home: "navHome", overview: "navOv", manage: "navMan", local: "navLoc" };
+  var NAVVIEWS = { home: "navHome", overview: "navOv", manage: "navMan", local: "navLoc", about: "navAbout" };
   var curView = "";
   function show(view) {
     curView = view;
     if (view !== "manage") stopScan();
-    ["setup", "login", "home", "overview", "manage", "local"].forEach(function (v) { $(v).classList.toggle("hide", v !== view); });
+    ["setup", "login", "home", "overview", "manage", "local", "about"].forEach(function (v) { $(v).classList.toggle("hide", v !== view); });
     $("outBtn").classList.toggle("hide", !NAVVIEWS[view]);
     $("nav").classList.toggle("hide", !NAVVIEWS[view]);
     Object.keys(NAVVIEWS).forEach(function (v) { $(NAVVIEWS[v]).classList.toggle("on", v === view); });
@@ -503,6 +516,7 @@
   $("navMan").onclick = function () { show("manage"); say($("manMsg"), ""); loadDevices().then(renderManage).catch(function (e) { onManErr(e); }); };
   $("navHome").onclick = function () { show("home"); lastSnap = null; poll(); };
   $("navLoc").onclick = function () { show("local"); };
+  $("navAbout").onclick = function () { show("about"); };
 
   // ---------- local battery page (opens the battery's own web page in a new tab) ----------
   function cleanHost(v) { return String(v || "").trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "").replace(/[^A-Za-z0-9.\-:]/g, ""); }
@@ -636,6 +650,38 @@
     pollTimer = setInterval(poll, 10000);
   }
   document.addEventListener("visibilitychange", function () { if (!document.hidden && auth) poll(); });
+
+
+  // ---------- about page (owner details are the same as in the Android app) ----------
+  var WEB_VERSION = "1.5";
+  var OWNER = { phone: "07705087309", whatsapp: "9647705087309", email: "majid.a505@gmail.com" };
+  function renderAbout() {
+    $("navAboutT").textContent = t("nav_about");
+    $("abVer").textContent = t("about_ver") + WEB_VERSION;
+    $("abOwner").textContent = t("owner");
+    $("abTag").textContent = t("tagline");
+    var rows = [
+      [t("phone"), OWNER.phone, "tel:" + OWNER.phone],
+      ["WhatsApp", "+" + OWNER.whatsapp, "https://wa.me/" + OWNER.whatsapp],
+      [t("email"), OWNER.email, "mailto:" + OWNER.email]
+    ];
+    $("abRows").innerHTML = rows.map(function (r) {
+      return '<div class="abrow"><span class="muted">' + esc(r[0]) + '</span><a href="' + esc(r[2]) + '" target="_blank" rel="noopener">' + esc(r[1]) + "</a></div>";
+    }).join("");
+    $("abTermsT").textContent = t("terms_t");
+    $("abTerms").innerHTML = (T[lang].terms || T.en.terms).map(function (x) { return "<div>• " + esc(x) + "</div>"; }).join("");
+    $("abPriv").textContent = window.JK_CF_TOKEN ? t("priv_count") : "";
+    $("abPriv").classList.toggle("hide", !window.JK_CF_TOKEN);
+  }
+
+  // ---------- visitor counter (Cloudflare Web Analytics, anonymous) ----------
+  // Put the token in config.js as: window.JK_CF_TOKEN = "your-token";
+  if (window.JK_CF_TOKEN) {
+    var cf = document.createElement("script");
+    cf.type = "module";
+    cf.src = "https://static.cloudflareinsights.com/beacon.min.js?token=" + encodeURIComponent(window.JK_CF_TOKEN);
+    document.head.appendChild(cf);
+  }
 
   // ---------- start ----------
   applyLang();
