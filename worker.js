@@ -2,7 +2,8 @@
 // The browser cannot talk to the platform directly (it is plain http and blocks browsers),
 // so the web app talks to this Worker, and the Worker talks to the platform.
 //
-// Only the few paths the app needs are allowed. Nothing is stored or logged.
+// Only the few paths the app needs are allowed. Nothing from the platform is stored or logged.
+// The only thing stored is an anonymous visitor counter (two numbers) in Workers KV, binding name VISITS.
 // Only this site may use the Worker. To use another site, set a variable ALLOWED_ORIGIN in Cloudflare.
 
 const PLATFORM = "http://iot.jk-bms.com";
@@ -21,6 +22,31 @@ const ALLOWED = [
   { method: "GET", path: "/admin-api/device/page" },
   { method: "GET", path: "/admin-api/device/real-time-data/get" },
 ];
+
+function json(obj, origin) {
+  return new Response(JSON.stringify(obj), {
+    headers: { ...cors(origin), "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+}
+
+// Anonymous visitor counter.
+// visitors = devices (the browser sends fresh=1 only the first time), visits = every time the site is opened.
+// KV is not atomic, so under very heavy traffic a few counts may be lost.
+async function counter(request, env, origin) {
+  if (!env.VISITS) return json({ ok: false }, origin);
+  let visitors = parseInt((await env.VISITS.get("visitors")) || "0", 10) || 0;
+  let visits = parseInt((await env.VISITS.get("visits")) || "0", 10) || 0;
+  if (request.method === "POST") {
+    const fresh = new URL(request.url).searchParams.get("fresh") === "1";
+    visits += 1;
+    await env.VISITS.put("visits", String(visits));
+    if (fresh) {
+      visitors += 1;
+      await env.VISITS.put("visitors", String(visitors));
+    }
+  }
+  return json({ ok: true, visitors: visitors, visits: visits }, origin);
+}
 
 function cors(origin) {
   return {
@@ -45,6 +71,14 @@ export default {
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors(origin) });
+    }
+
+    if (url.pathname === "/visit" && (request.method === "GET" || request.method === "POST")) {
+      try {
+        return await counter(request, env, origin);
+      } catch (e) {
+        return json({ ok: false }, origin);
+      }
     }
 
     const ok = ALLOWED.some((a) => a.method === request.method && a.path === url.pathname);
