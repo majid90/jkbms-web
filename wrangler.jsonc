@@ -3,4 +3,7 @@
   "main": "worker.js",
   "compatibility_date": "2025-06-01",
   "workers_dev": true
+  // Visitor counter: create a KV namespace in Cloudflare, then replace the id below,
+  // remove the two slashes, and put a comma after "workers_dev": true above.
+  // , "kv_namespaces": [ { "binding": "VISITS", "id": "PUT-YOUR-KV-NAMESPACE-ID" } ]
 }
