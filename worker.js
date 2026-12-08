@@ -14,6 +14,8 @@ const ALLOWED = [
   { method: "POST", path: "/admin-api/system/captcha/get" },
   { method: "POST", path: "/admin-api/system/captcha/check" },
   { method: "POST", path: "/admin-api/system/auth/login" },
+  { method: "POST", path: "/admin-api/system/auth/send-register-email-code" },
+  { method: "POST", path: "/admin-api/system/auth/register-by-email" },
   { method: "POST", path: "/admin-api/device/create" },
   { method: "POST", path: "/admin-api/device/batch-remove-bind-user" },
   { method: "GET", path: "/admin-api/device/page" },

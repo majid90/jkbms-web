@@ -5,6 +5,10 @@
   // ---------- texts (ar / en / zh) ----------
   var T = {
     ar: {
+      reg_link: "إنشاء حساب جديد", back_login: "لدي حساب، تسجيل الدخول", reg_name: "الاسم", reg_email: "البريد الإلكتروني", reg_pass2: "تأكيد كلمة المرور",
+      send_code: "إرسال رمز التحقق", fill_all: "املأ كل الحقول", bad_email: "البريد غير صالح", pass_mismatch: "كلمتا المرور غير متطابقتين",
+      sending_code: "جاري إرسال الرمز…", code_sent: "أرسلنا الرمز إلى ", code_ph: "رمز التحقق من البريد", create_btn: "إنشاء الحساب", creating: "جاري إنشاء الحساب…",
+      enter_code: "أدخل الرمز الذي وصلك", send_failed: "تعذّر إرسال الرمز: ", create_failed: "تعذّر إنشاء الحساب: ", created: "تم إنشاء الحساب، سجّل الدخول",
       nav_about: "حول", about_ver: "نسخة الموقع ", owner: "المهندس ماجد البياتي", tagline: "صيانة إنفيرترات الطاقة الشمسية وبيع قطع غيار الانفيرترات",
       phone: "الهاتف", email: "البريد", terms_t: "شروط الاستخدام",
       terms: ["هذا الموقع من تطوير ALBYATE، وجميع حقوقه محفوظة.", "يُسمح باستخدامه للأغراض الشخصية والمهنية المشروعة فقط.", "يُمنع نسخه أو إعادة توزيعه أو بيعه أو تعديله دون إذن كتابي من ALBYATE.", "الموقع غير تابع رسميًا للشركة المصنّعة لأجهزة JK-BMS، ويعتمد على منصة iot.jk-bms.com. قد يتوقف أو يتغير إذا غيّرت المنصة خدمتها.", "لا يحفظ الموقع كلمة المرور، ويُحفظ فقط رمز الدخول في متصفحك.", "لا تشارك حسابك أو بيانات الدخول مع أحد."],
@@ -34,6 +38,10 @@
       install: "للآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»", alarm: "تنبيه من البطارية"
     },
     en: {
+      reg_link: "Create a new account", back_login: "I have an account, sign in", reg_name: "Name", reg_email: "Email", reg_pass2: "Confirm password",
+      send_code: "Send the code", fill_all: "Fill in all the fields", bad_email: "The email is not valid", pass_mismatch: "The passwords do not match",
+      sending_code: "Sending the code…", code_sent: "We sent the code to ", code_ph: "Code from the email", create_btn: "Create the account", creating: "Creating the account…",
+      enter_code: "Enter the code you received", send_failed: "Could not send the code: ", create_failed: "Could not create the account: ", created: "Account created, sign in",
       nav_about: "About", about_ver: "Site version ", owner: "Eng. Majid Al-Bayati", tagline: "Solar inverter repair and spare parts",
       phone: "Phone", email: "Email", terms_t: "Terms of use",
       terms: ["This site is developed by ALBYATE. All rights reserved.", "It may be used for lawful personal and professional purposes only.", "Copying, redistributing, selling or modifying it without written permission from ALBYATE is not allowed.", "The site is not officially affiliated with the manufacturer of JK-BMS devices and relies on the iot.jk-bms.com platform. It may stop working or change if the platform changes its service.", "The site does not store your password. Only the sign-in token is kept in your browser.", "Do not share your account or sign-in details with anyone."],
@@ -63,6 +71,10 @@
       install: "iPhone: tap Share, then “Add to Home Screen”", alarm: "The battery raised an alarm"
     },
     zh: {
+      reg_link: "创建新账号", back_login: "已有账号，去登录", reg_name: "你的名字", reg_email: "邮箱", reg_pass2: "确认密码",
+      send_code: "发送验证码", fill_all: "请填写所有字段", bad_email: "邮箱格式无效", pass_mismatch: "两次输入的密码不一致",
+      sending_code: "正在发送验证码…", code_sent: "验证码已发送到 ", code_ph: "邮件中的验证码", create_btn: "创建账号", creating: "正在创建账号…",
+      enter_code: "请输入收到的验证码", send_failed: "无法发送验证码：", create_failed: "无法创建账号：", created: "账号已创建，请登录",
       nav_about: "关于", about_ver: "网站版本 ", owner: "Eng. Majid Al-Bayati", tagline: "太阳能逆变器维修及配件销售",
       phone: "电话", email: "邮箱", terms_t: "使用条款",
       terms: ["本网站由 ALBYATE 开发，保留所有权利。", "仅可用于合法的个人和专业用途。", "未经 ALBYATE 书面许可，禁止复制、再分发、出售或修改。", "本网站与 JK-BMS 设备制造商没有官方关联，依赖 iot.jk-bms.com 平台；如果平台更改服务，本网站可能停止工作或发生变化。", "本网站不会保存你的密码，只在浏览器中保存登录令牌。", "请勿与他人共享你的账号或登录信息。"],
@@ -201,7 +213,10 @@
     $("user").placeholder = t("user");
     $("pass").placeholder = t("pass");
     $("goBtn").textContent = t("signin");
-    $("slideHint").textContent = t("slide");
+    $("slideHint").textContent = t("slide"); $("rSlideHint").textContent = t("slide");
+    $("regLink").textContent = t("reg_link"); $("regTitle").textContent = t("reg_link"); $("rBack").textContent = t("back_login");
+    $("rName").placeholder = t("reg_name"); $("rEmail").placeholder = t("reg_email"); $("rPass").placeholder = t("pass"); $("rPass2").placeholder = t("reg_pass2");
+    $("rSendBtn").textContent = t("send_code"); $("rCode").placeholder = t("code_ph"); $("rCreateBtn").textContent = t("create_btn");
     $("lV").textContent = t("voltage"); $("lA").textContent = t("current");
     $("lT").textContent = t("mos"); $("lW").textContent = t("power");
     $("cellsTitle").textContent = t("cells");
@@ -236,86 +251,141 @@
   function show(view) {
     curView = view;
     if (view !== "manage") stopScan();
-    ["setup", "login", "home", "overview", "manage", "local", "about"].forEach(function (v) { $(v).classList.toggle("hide", v !== view); });
+    ["setup", "login", "register", "home", "overview", "manage", "local", "about"].forEach(function (v) { $(v).classList.toggle("hide", v !== view); });
     $("outBtn").classList.toggle("hide", !NAVVIEWS[view]);
     $("nav").classList.toggle("hide", !NAVVIEWS[view]);
     Object.keys(NAVVIEWS).forEach(function (v) { $(NAVVIEWS[v]).classList.toggle("on", v === view); });
   }
   function say(el, text, bad) { el.textContent = text; el.className = "msg" + (bad ? " bad" : ""); }
 
-  // ---------- sign in with the puzzle check ----------
+  // ---------- the puzzle check (used by sign in and by create account) ----------
+  // ids: names of the page elements; msgId: where messages go; onVerified(ver): what to do when the puzzle is solved.
+  function makeCaptcha(ids, msgId, onVerified) {
+    var cap = { token: "", secret: "", scale: 1, busy: false };
+    var card = $(ids.card), box = $(ids.box), bg = $(ids.bg), pc = $(ids.piece), sl = $(ids.slider), msg = $(msgId);
+
+    async function start() {
+      cap.busy = true;
+      say(msg, t("loading_check"));
+      try {
+        var j = await call("POST", "/admin-api/system/captcha/get", { captchaType: "blockPuzzle" }, false);
+        var d = j.repData;
+        cap.token = d.token; cap.secret = d.secretKey;
+        await new Promise(function (ok, no) { bg.onload = ok; bg.onerror = no; bg.src = "data:image/png;base64," + d.originalImageBase64; });
+        await new Promise(function (ok, no) { pc.onload = ok; pc.onerror = no; pc.src = "data:image/png;base64," + d.jigsawImageBase64; });
+        card.classList.remove("hide");
+        var W = Math.min(card.clientWidth, bg.naturalWidth);
+        cap.scale = W / bg.naturalWidth;
+        var H = Math.round(bg.naturalHeight * cap.scale), PW = Math.round(pc.naturalWidth * cap.scale);
+        box.style.width = W + "px"; box.style.height = H + "px";
+        bg.style.width = W + "px"; bg.style.height = H + "px";
+        pc.style.width = PW + "px"; pc.style.height = H + "px"; pc.style.transform = "translateX(0px)";
+        sl.max = String(W - PW); sl.value = "0";
+        say(msg, "");
+      } catch (e) {
+        say(msg, t("conn_error"), true);
+      }
+      cap.busy = false;
+    }
+
+    async function verify(px) {
+      if (cap.busy || !cap.token) return;
+      cap.busy = true;
+      say(msg, t("checking"));
+      var x = Math.round(px / cap.scale * 10) / 10;
+      var point = '{"x":' + kotlinDouble(x) + ',"y":5}';
+      var tk = cap.token;
+      try {
+        var chk = await call("POST", "/admin-api/system/captcha/check",
+          { captchaType: "blockPuzzle", pointJson: aesEcbBase64(point, cap.secret), token: tk }, false);
+        if (!(chk.repData && chk.repData.result)) {
+          cap.busy = false;
+          say(msg, t("piece_failed"), true);
+          start();
+          return;
+        }
+        var ver = aesEcbBase64(tk + "---" + point, cap.secret);
+        await onVerified(ver);
+      } catch (e) {
+        say(msg, t("conn_error"), true);
+      }
+      cap.busy = false;
+    }
+
+    sl.addEventListener("input", function () { pc.style.transform = "translateX(" + this.value + "px)"; });
+    sl.addEventListener("change", function () { verify(Number(this.value)); });
+    return { start: start, hide: function () { card.classList.add("hide"); }, isBusy: function () { return cap.busy; } };
+  }
+
+  // ---------- sign in ----------
+  var loginCap = makeCaptcha({ card: "puzzleCard", box: "puzzle", bg: "bgImg", piece: "pieceImg", slider: "slider" }, "loginMsg", async function (ver) {
+    var r = await call("POST", "/admin-api/system/auth/login", {
+      username: $("user").value.trim(), password: $("pass").value, captchaVerification: ver, rememberMe: false
+    }, false);
+    loginCap.hide();
+    if (r.code === 0 && r.data && r.data.accessToken) {
+      auth = "Bearer " + r.data.accessToken;
+      localStorage.setItem("jk_auth", auth);
+      $("pass").value = "";
+      say($("loginMsg"), "");
+      startHome();
+    } else {
+      say($("loginMsg"), t("login_failed") + pmsg(r), true);
+    }
+  });
   $("goBtn").onclick = function () {
-    if (cap.busy) return;
+    if (loginCap.isBusy()) return;
     if (!$("user").value.trim() || !$("pass").value) { say($("loginMsg"), t("enter_account"), true); return; }
-    loadCaptcha();
+    loginCap.start();
   };
   $("pass").addEventListener("keydown", function (e) { if (e.key === "Enter") $("goBtn").click(); });
 
-  async function loadCaptcha() {
-    cap.busy = true;
-    say($("loginMsg"), t("loading_check"));
-    try {
-      var j = await call("POST", "/admin-api/system/captcha/get", { captchaType: "blockPuzzle" }, false);
-      var d = j.repData;
-      cap.token = d.token; cap.secret = d.secretKey;
-      var bg = $("bgImg"), pc = $("pieceImg");
-      await new Promise(function (ok, no) { bg.onload = ok; bg.onerror = no; bg.src = "data:image/png;base64," + d.originalImageBase64; });
-      await new Promise(function (ok, no) { pc.onload = ok; pc.onerror = no; pc.src = "data:image/png;base64," + d.jigsawImageBase64; });
-      $("puzzleCard").classList.remove("hide");
-      var W = Math.min($("puzzleCard").clientWidth, bg.naturalWidth);
-      cap.scale = W / bg.naturalWidth;
-      var H = Math.round(bg.naturalHeight * cap.scale), PW = Math.round(pc.naturalWidth * cap.scale);
-      var box = $("puzzle");
-      box.style.width = W + "px"; box.style.height = H + "px";
-      bg.style.width = W + "px"; bg.style.height = H + "px";
-      pc.style.width = PW + "px"; pc.style.height = H + "px"; pc.style.transform = "translateX(0px)";
-      var s = $("slider"); s.max = String(W - PW); s.value = "0";
-      say($("loginMsg"), "");
-    } catch (e) {
-      say($("loginMsg"), t("conn_error"), true);
+  // ---------- create a new account ----------
+  var regCap = makeCaptcha({ card: "rPuzzleCard", box: "rPuzzle", bg: "rBgImg", piece: "rPieceImg", slider: "rSlider" }, "rMsg", async function (ver) {
+    var email = $("rEmail").value.trim();
+    say($("rMsg"), t("sending_code"));
+    var r = await call("POST", "/admin-api/system/auth/send-register-email-code", { email: email, captchaVerification: ver, lang: "en" }, false);
+    regCap.hide();
+    if (r.code === 0) {
+      say($("rMsg"), t("code_sent") + email);
+      $("rCodeBox").classList.remove("hide");
+    } else {
+      say($("rMsg"), t("send_failed") + pmsg(r), true);
     }
-    cap.busy = false;
-  }
-  $("slider").addEventListener("input", function () { $("pieceImg").style.transform = "translateX(" + this.value + "px)"; });
-  $("slider").addEventListener("change", function () { verify(Number(this.value)); });
-
-  async function verify(px) {
-    if (cap.busy || !cap.token) return;
-    cap.busy = true;
-    say($("loginMsg"), t("checking"));
-    var x = Math.round(px / cap.scale * 10) / 10;
-    var point = '{"x":' + kotlinDouble(x) + ',"y":5}';
-    var tk = cap.token;
+  });
+  $("regLink").onclick = function () { show("register"); say($("rMsg"), ""); };
+  $("rBack").onclick = function () { show("login"); };
+  $("rSendBtn").onclick = function () {
+    if (regCap.isBusy()) return;
+    var name = $("rName").value.trim(), email = $("rEmail").value.trim(), p1 = $("rPass").value, p2 = $("rPass2").value;
+    if (!name || !email || !p1) { say($("rMsg"), t("fill_all"), true); return; }
+    if (email.indexOf("@") < 0 || email.indexOf(".") < 0) { say($("rMsg"), t("bad_email"), true); return; }
+    if (p1 !== p2) { say($("rMsg"), t("pass_mismatch"), true); return; }
+    regCap.start();
+  };
+  var regBusy = false;
+  $("rCreateBtn").onclick = async function () {
+    if (regBusy) return;
+    var code = $("rCode").value.trim();
+    if (!code) { say($("rMsg"), t("enter_code"), true); return; }
+    regBusy = true;
+    say($("rMsg"), t("creating"));
     try {
-      var chk = await call("POST", "/admin-api/system/captcha/check",
-        { captchaType: "blockPuzzle", pointJson: aesEcbBase64(point, cap.secret), token: tk }, false);
-      if (!(chk.repData && chk.repData.result)) {
-        cap.busy = false;
-        say($("loginMsg"), t("piece_failed"), true);
-        loadCaptcha();
-        return;
+      var r = await call("POST", "/admin-api/system/auth/register-by-email",
+        { name: $("rName").value.trim(), email: $("rEmail").value.trim(), password: $("rPass").value, code: code }, false);
+      if (r.code === 0) {
+        $("user").value = $("rEmail").value.trim();
+        ["rName", "rPass", "rPass2", "rCode"].forEach(function (id) { $(id).value = ""; });
+        $("rCodeBox").classList.add("hide");
+        say($("rMsg"), "");
+        show("login");
+        say($("loginMsg"), t("created"));
+      } else {
+        say($("rMsg"), t("create_failed") + pmsg(r), true);
       }
-      var ver = aesEcbBase64(tk + "---" + point, cap.secret);
-      var r = await call("POST", "/admin-api/system/auth/login", {
-        username: $("user").value.trim(), password: $("pass").value, captchaVerification: ver, rememberMe: false
-      }, false);
-      if (r.code === 0 && r.data && r.data.accessToken) {
-        auth = "Bearer " + r.data.accessToken;
-        localStorage.setItem("jk_auth", auth);
-        $("pass").value = "";
-        $("puzzleCard").classList.add("hide");
-        say($("loginMsg"), "");
-        cap.busy = false;
-        startHome();
-        return;
-      }
-      $("puzzleCard").classList.add("hide");
-      say($("loginMsg"), t("login_failed") + pmsg(r), true);
-    } catch (e) {
-      say($("loginMsg"), t("conn_error"), true);
-    }
-    cap.busy = false;
-  }
+    } catch (e) { say($("rMsg"), t("conn_error"), true); }
+    regBusy = false;
+  };
 
   // ---------- home ----------
   var DEVICES = "/admin-api/device/page?pageNo=1&pageSize=20&searchType=index&type=&keyword=" +
@@ -670,17 +740,7 @@
     }).join("");
     $("abTermsT").textContent = t("terms_t");
     $("abTerms").innerHTML = (T[lang].terms || T.en.terms).map(function (x) { return "<div>• " + esc(x) + "</div>"; }).join("");
-    $("abPriv").textContent = window.JK_CF_TOKEN ? t("priv_count") : "";
-    $("abPriv").classList.toggle("hide", !window.JK_CF_TOKEN);
-  }
-
-  // ---------- visitor counter (Cloudflare Web Analytics, anonymous) ----------
-  // Put the token in config.js as: window.JK_CF_TOKEN = "your-token";
-  if (window.JK_CF_TOKEN) {
-    var cf = document.createElement("script");
-    cf.type = "module";
-    cf.src = "https://static.cloudflareinsights.com/beacon.min.js?token=" + encodeURIComponent(window.JK_CF_TOKEN);
-    document.head.appendChild(cf);
+    $("abPriv").textContent = t("priv_count");
   }
 
   // ---------- start ----------
