@@ -5,6 +5,7 @@
   // ---------- texts (ar / en / zh) ----------
   var T = {
     ar: {
+      loc_nologin: "اتصال محلي (بدون حساب)",
       reg_link: "إنشاء حساب جديد", back_login: "لدي حساب، تسجيل الدخول", reg_name: "الاسم", reg_email: "البريد الإلكتروني", reg_pass2: "تأكيد كلمة المرور",
       send_code: "إرسال رمز التحقق", fill_all: "املأ كل الحقول", bad_email: "البريد غير صالح", pass_mismatch: "كلمتا المرور غير متطابقتين",
       sending_code: "جاري إرسال الرمز…", code_sent: "أرسلنا الرمز إلى ", code_ph: "رمز التحقق من البريد", create_btn: "إنشاء الحساب", creating: "جاري إنشاء الحساب…",
@@ -38,6 +39,7 @@
       install: "للآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»", alarm: "تنبيه من البطارية"
     },
     en: {
+      loc_nologin: "Local connection (no account)",
       reg_link: "Create a new account", back_login: "I have an account, sign in", reg_name: "Name", reg_email: "Email", reg_pass2: "Confirm password",
       send_code: "Send the code", fill_all: "Fill in all the fields", bad_email: "The email is not valid", pass_mismatch: "The passwords do not match",
       sending_code: "Sending the code…", code_sent: "We sent the code to ", code_ph: "Code from the email", create_btn: "Create the account", creating: "Creating the account…",
@@ -71,6 +73,7 @@
       install: "iPhone: tap Share, then “Add to Home Screen”", alarm: "The battery raised an alarm"
     },
     zh: {
+      loc_nologin: "本地连接（无需账号）",
       reg_link: "创建新账号", back_login: "已有账号，去登录", reg_name: "你的名字", reg_email: "邮箱", reg_pass2: "确认密码",
       send_code: "发送验证码", fill_all: "请填写所有字段", bad_email: "邮箱格式无效", pass_mismatch: "两次输入的密码不一致",
       sending_code: "正在发送验证码…", code_sent: "验证码已发送到 ", code_ph: "邮件中的验证码", create_btn: "创建账号", creating: "正在创建账号…",
@@ -214,6 +217,7 @@
     $("pass").placeholder = t("pass");
     $("goBtn").textContent = t("signin");
     $("slideHint").textContent = t("slide"); $("rSlideHint").textContent = t("slide");
+    $("loginLocBtn").textContent = t("loc_nologin"); $("locBack").textContent = t("back");
     $("regLink").textContent = t("reg_link"); $("regTitle").textContent = t("reg_link"); $("rBack").textContent = t("back_login");
     $("rName").placeholder = t("reg_name"); $("rEmail").placeholder = t("reg_email"); $("rPass").placeholder = t("pass"); $("rPass2").placeholder = t("reg_pass2");
     $("rSendBtn").textContent = t("send_code"); $("rCode").placeholder = t("code_ph"); $("rCreateBtn").textContent = t("create_btn");
@@ -252,8 +256,10 @@
     curView = view;
     if (view !== "manage") stopScan();
     ["setup", "login", "register", "home", "overview", "manage", "local", "about"].forEach(function (v) { $(v).classList.toggle("hide", v !== view); });
-    $("outBtn").classList.toggle("hide", !NAVVIEWS[view]);
-    $("nav").classList.toggle("hide", !NAVVIEWS[view]);
+    var inApp = !!NAVVIEWS[view] && !!auth;   // the menu and logout only show after signing in
+    $("outBtn").classList.toggle("hide", !inApp);
+    $("nav").classList.toggle("hide", !inApp);
+    $("locBack").classList.toggle("hide", !(view === "local" && !auth));
     Object.keys(NAVVIEWS).forEach(function (v) { $(NAVVIEWS[v]).classList.toggle("on", v === view); });
   }
   function say(el, text, bad) { el.textContent = text; el.className = "msg" + (bad ? " bad" : ""); }
@@ -355,6 +361,8 @@
   });
   $("regLink").onclick = function () { show("register"); say($("rMsg"), ""); };
   $("rBack").onclick = function () { show("login"); };
+  $("loginLocBtn").onclick = function () { show("local"); };
+  $("locBack").onclick = function () { show("login"); };
   $("rSendBtn").onclick = function () {
     if (regCap.isBusy()) return;
     var name = $("rName").value.trim(), email = $("rEmail").value.trim(), p1 = $("rPass").value, p2 = $("rPass2").value;

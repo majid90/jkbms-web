@@ -12,10 +12,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Cairo font for Arabic and English. Loaded without blocking the page, so the site still opens fast if it is blocked. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"></noscript>
 <style>
 :root{--bg:#0A162C;--card:#142842;--card2:#0F2036;--text:#E6EDF7;--muted:#8EA3C0;--ok:#4ADE80;--warn:#FFC857;--bad:#F87171;--acc:#38BDF8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
 body{padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 90px);max-width:560px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px;gap:10px}
 .brand{font-weight:700;font-size:18px;letter-spacing:.3px}
@@ -26,6 +31,7 @@ body{padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 90
 .row{display:flex;gap:8px;align-items:center}
 .card{background:var(--card);border-radius:18px;padding:14px;margin:10px 0}
 .muted{color:var(--muted);font-size:13px}
+input,select,button{font-family:inherit}
 input,select{width:100%;background:var(--card2);color:var(--text);border:1px solid #1D3A5E;border-radius:12px;padding:12px;font-size:16px;margin:6px 0}
 .msg{min-height:20px;font-size:14px;margin:8px 0;color:var(--muted)}
 .msg.bad{color:var(--bad)}
@@ -104,6 +110,7 @@ a.btn{display:block;text-align:center;text-decoration:none}
     </div>
   </div>
   <button class="btn" id="regLink" style="width:100%;margin-top:10px"></button>
+  <button class="btn" id="loginLocBtn" style="width:100%;margin-top:10px"></button>
   <div class="muted" id="installHint" style="text-align:center;margin-top:14px"></div>
 </div>
 
@@ -212,6 +219,7 @@ a.btn{display:block;text-align:center;text-decoration:none}
 </div>
 
 <div id="local" class="hide">
+  <button class="btn hide" id="locBack" style="width:100%;margin:6px 0"></button>
   <div class="card">
     <div style="font-weight:600" id="locTitle"></div>
     <div class="muted" id="locHint" style="margin:6px 0 10px;line-height:1.7"></div>
